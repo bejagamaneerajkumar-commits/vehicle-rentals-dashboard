@@ -222,7 +222,15 @@ function updateNav() {
   const isAdmin = isLoggedIn && state.user.role === 'admin';
 
   navMy.hidden = !isCustomer;
-  navAdmin.hidden = false;
+  navAdmin.hidden = isCustomer;
+  document.getElementById('footer-admin').hidden = isCustomer;
+
+  const profile = document.getElementById('nav-profile');
+  profile.hidden = !isLoggedIn;
+  if (isLoggedIn) {
+    profile.textContent = state.user.name;
+    profile.setAttribute('href', isAdmin ? '#/admin' : '#/my-rentals');
+  }
   navAdmin.setAttribute('href', isAdmin ? '#/admin' : '#/admin-auth');
   authBtn.hidden = isLoggedIn;
   logoutBtn.hidden = !isLoggedIn;
@@ -362,6 +370,11 @@ function renderLanding(main) {
 }
 
 function renderAuth(main) {
+  if (state.user) {
+    location.hash = state.user.role === 'admin' ? '#/admin' : '#/my-rentals';
+    return;
+  }
+
   let mode = 'login';
 
   function draw() {
@@ -1086,6 +1099,11 @@ function openReviewModal(rentalId, vehicleLabel, onDone, heading = 'Leave a Revi
 }
 
 async function renderAdminAuth(main) {
+  if (state.user && state.user.role === 'customer') {
+    location.hash = '#/';
+    return;
+  }
+
   if (state.user && state.user.role === 'admin') {
     location.hash = '#/admin';
     return;
