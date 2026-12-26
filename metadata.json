@@ -1,0 +1,6 @@
+{
+  "name": "Vehicle Rental Management System",
+  "description": "Full-stack Vehicle Rental Management System built with Node.js, Express, MongoDB Atlas, Mongoose, and vanilla HTML/CSS/JS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

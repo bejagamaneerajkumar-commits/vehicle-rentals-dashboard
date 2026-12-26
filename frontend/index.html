@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Veloce Fleet — Vehicle Rental Management</title>
+    <meta name="description" content="Modern vehicle rental management platform with live fleet filters, verified licence uploads, booking tracking, and admin controls." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="topbar" role="banner">
+      <div class="topbar-inner">
+        <a href="#/" class="brand" aria-label="Veloce Fleet home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <defs>
+                <linearGradient id="logoGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#64D2FF" />
+                  <stop offset="50%" stop-color="#0A84FF" />
+                  <stop offset="100%" stop-color="#5E5CE6" />
+                </linearGradient>
+              </defs>
+              <rect width="24" height="24" rx="7" fill="url(#logoGrad)" />
+              <path d="M6.4 8.2L11.2 16.2C11.55 16.78 12.45 16.78 12.8 16.2L17.6 8.2" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="12" cy="8.5" r="1.4" fill="#FFFFFF" fill-opacity="0.9" />
+            </svg>
+          </span>
+          <span class="brand-word">Veloce</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation" id="primary-nav">
+          <a href="#/" data-nav="home">Home</a>
+          <a href="#/vehicles" data-nav="vehicles">Fleet</a>
+          <a href="#/my-rentals" data-nav="my-rentals" id="nav-my-rentals" hidden>My Rentals</a>
+          <a href="#/admin" data-nav="admin" id="nav-admin">Admin</a>
+        </nav>
+
+        <div class="topbar-action" id="topbar-action">
+          <a href="#/auth" class="btn btn-primary btn-sm" id="nav-auth-btn">Sign In</a>
+          <button type="button" class="btn btn-ghost btn-sm" id="nav-logout-btn" hidden>Sign Out</button>
+          <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="main" tabindex="-1"></main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span class="footer-brand">Veloce Fleet</span>
+        <div class="footer-links">
+          <a href="#/vehicles">Browse Fleet</a>
+          <a href="#/auth">Account</a>
+          <a href="#/admin">Admin</a>
+          <span class="footer-note">Late return fee: 1.5x daily rate per late day</span>
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal-backdrop" id="modal-backdrop" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-header">
+          <h3 id="modal-title">Preview</h3>
+          <button type="button" class="btn btn-ghost btn-sm" id="modal-close" aria-label="Close modal">Close</button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+      </div>
+    </div>
+
+    <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
