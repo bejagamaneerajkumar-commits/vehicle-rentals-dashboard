@@ -1,47 +1,23 @@
 const express = require('express');
-const { body } = require('express-validator');
 const auth = require('../middleware/auth');
-const validate = require('../middleware/validate');
 const authController = require('../controllers/authController');
+const { checkRegister, checkLogin, checkAdminSetup } = require('../middleware/validators');
 
 const router = express.Router();
 
-router.post(
-  '/register',
-  [
-    body('name').trim().notEmpty().withMessage('Name is required').isLength({ max: 100 }).withMessage('Name must be at most 100 characters'),
-    body('email').trim().isEmail().withMessage('Valid email is required').normalizeEmail(),
-    body('password').isString().isLength({ min: 6, max: 128 }).withMessage('Password must be between 6 and 128 characters')
-  ],
-  validate,
-  authController.register
-);
+// Register a new customer
+router.post('/register', checkRegister, authController.register);
 
-router.post(
-  '/login',
-  [
-    body('email').trim().isEmail().withMessage('Valid email is required').normalizeEmail(),
-    body('password').isString().notEmpty().withMessage('Password is required')
-  ],
-  validate,
-  authController.login
-);
+// Login (customer or admin)
+router.post('/login', checkLogin, authController.login);
 
+// Get logged-in user profile
 router.get('/me', auth, authController.getMe);
 
-// Check whether an initial admin account exists yet
+// Check if first admin exists
 router.get('/admin/status', authController.getAdminStatus);
 
-// One-time bootstrap endpoint to create the first admin account (locks once an admin exists)
-router.post(
-  '/admin/setup',
-  [
-    body('name').trim().notEmpty().withMessage('Name is required').isLength({ max: 100 }).withMessage('Name must be at most 100 characters'),
-    body('email').trim().isEmail().withMessage('Valid email is required').normalizeEmail(),
-    body('password').isString().isLength({ min: 8, max: 128 }).withMessage('Admin password must be at least 8 characters')
-  ],
-  validate,
-  authController.setupFirstAdmin
-);
+// Create first admin account (locks after first admin is created)
+router.post('/admin/setup', checkAdminSetup, authController.setupFirstAdmin);
 
 module.exports = router;
